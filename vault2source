@@ -1,0 +1,44 @@
+#!/bin/bash
+
+##############################################################################
+# Default location of my Obsidian vaults.
+DEFAULT_VAULT_ROOT="$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents"
+
+##############################################################################
+# Export all Markdown files found within a directory hierarchy.
+export_directory () {
+    find "$1" -type f -name "*.md" -exec cat {} +
+}
+
+##############################################################################
+# Export a particular Obsidian vault.
+export_vault () {
+    if [ -d "$DEFAULT_VAULT_ROOT/$1" ]
+    then
+        export_directory "$DEFAULT_VAULT_ROOT/$1"
+    else
+        echo "No such vault"
+        exit 1
+    fi
+}
+
+##############################################################################
+# Print a list of known vaults.
+list_vaults () {
+    ls -1 "$DEFAULT_VAULT_ROOT"
+}
+
+##############################################################################
+if [ "$1" ]
+then
+    if [ -d "$1" ]
+    then
+        export_directory "$1"
+    else
+        export_vault "$1"
+    fi
+else
+    list_vaults
+fi
+
+### vault2source ends here
